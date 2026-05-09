@@ -1,0 +1,236 @@
+[
+  {
+    "industry": "元器件",
+    "leaders": [
+      {
+        "code": "300476",
+        "name": "胜宏科技",
+        "change_pct": 6.09,
+        "volume": 559681,
+        "main_net_inflow": 32008.32
+      },
+      {
+        "code": "002475",
+        "name": "立讯精密",
+        "change_pct": 2.55,
+        "volume": 2150710,
+        "main_net_inflow": 200281.44
+      },
+      {
+        "code": "002384",
+        "name": "东山精密",
+        "change_pct": 0.15,
+        "volume": 895393,
+        "main_net_inflow": -149330.33
+      }
+    ]
+  },
+  {
+    "industry": "化学制药",
+    "leaders": [
+      {
+        "code": "603259",
+        "name": "药明康德",
+        "change_pct": -4.03,
+        "volume": 455335,
+        "main_net_inflow": -54094.41
+      },
+      {
+        "code": "600276",
+        "name": "恒瑞医药",
+        "change_pct": -1.64,
+        "volume": 802414,
+        "main_net_inflow": -91735.94
+      },
+      {
+        "code": "002001",
+        "name": "新和成",
+        "change_pct": 0.12,
+        "volume": 274935,
+        "main_net_inflow": -590.96
+      }
+    ]
+  },
+  {
+    "industry": "医疗保健",
+    "leaders": [
+      {
+        "code": "300760",
+        "name": "迈瑞医疗",
+        "change_pct": 0.06,
+        "volume": 71134,
+        "main_net_inflow": -17174.89
+      },
+      {
+        "code": "002432",
+        "name": "九安医疗",
+        "change_pct": -2.77,
+        "volume": 304301,
+        "main_net_inflow": -10197.53
+      },
+      {
+        "code": "002173",
+        "name": "创新医疗",
+        "change_pct": 1.56,
+        "volume": 244160,
+        "main_net_inflow": 4087.82
+      }
+    ]
+  },
+  {
+    "industry": "半导体",
+    "leaders": [
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "change_pct": -5.6,
+        "volume": 191024,
+        "main_net_inflow": -90308.49
+      },
+      {
+        "code": "603986",
+        "name": "兆易创新",
+        "change_pct": -4.59,
+        "volume": 440832,
+        "main_net_inflow": -185256.0
+      },
+      {
+        "code": "688820",
+        "name": "盛合晶微",
+        "change_pct": 6.72,
+        "volume": 489133,
+        "main_net_inflow": -32666.95
+      }
+    ]
+  },
+  {
+    "industry": "生物制药",
+    "leaders": [
+      {
+        "code": "300255",
+        "name": "常山药业",
+        "change_pct": 0.48,
+        "volume": 201656,
+        "main_net_inflow": -11538.61
+      },
+      {
+        "code": "688235",
+        "name": "百济神州",
+        "change_pct": -2.71,
+        "volume": 40596,
+        "main_net_inflow": -16250.09
+      },
+      {
+        "code": "300204",
+        "name": "舒泰神",
+        "change_pct": -2.58,
+        "volume": 217682,
+        "main_net_inflow": -11057.05
+      }
+    ]
+  },
+  {
+    "industry": "电气设备",
+    "leaders": [
+      {
+        "code": "300750",
+        "name": "宁德时代",
+        "change_pct": -3.24,
+        "volume": 366048,
+        "main_net_inflow": -322369.12
+      },
+      {
+        "code": "300274",
+        "name": "阳光电源",
+        "change_pct": 0.25,
+        "volume": 615446,
+        "main_net_inflow": 14857.81
+      },
+      {
+        "code": "600089",
+        "name": "特变电工",
+        "change_pct": -2.16,
+        "volume": 1688415,
+        "main_net_inflow": -126240.26
+      }
+    ]
+  },
+  {
+    "industry": "白酒",
+    "leaders": [
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "change_pct": 0.14,
+        "volume": 33368,
+        "main_net_inflow": -87869.1
+      },
+      {
+        "code": "000858",
+        "name": "五粮液",
+        "change_pct": -0.51,
+        "volume": 259640,
+        "main_net_inflow": -33142.11
+      },
+      {
+        "code": "000568",
+        "name": "泸州老窖",
+        "change_pct": -1.53,
+        "volume": 68554,
+        "main_net_inflow": -16016.95
+      }
+    ]
+  },
+  {
+    "industry": "银行",
+    "leaders": [
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "change_pct": -0.03,
+        "volume": 869539,
+        "main_net_inflow": -98157.05
+      },
+      {
+        "code": "601288",
+        "name": "农业银行",
+        "change_pct": 0.44,
+        "volume": 2769481,
+        "main_net_inflow": -14750.38
+      },
+      {
+        "code": "601398",
+        "name": "工商银行",
+        "change_pct": 0.95,
+        "volume": 2436904,
+        "main_net_inflow": 32717.46
+      }
+    ]
+  },
+  {
+    "industry": "食品",
+    "leaders": [
+      {
+        "code": "600186",
+        "name": "莲花控股",
+        "change_pct": -5.66,
+        "volume": 3227011,
+        "main_net_inflow": -13506.52
+      },
+      {
+        "code": "603288",
+        "name": "海天味业",
+        "change_pct": -1.42,
+        "volume": 164276,
+        "main_net_inflow": -7118.59
+      },
+      {
+        "code": "600737",
+        "name": "中粮糖业",
+        "change_pct": 1.37,
+        "volume": 373949,
+        "main_net_inflow": 1400.83
+      }
+    ]
+  }
+]

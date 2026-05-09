@@ -1,0 +1,538 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: PM复盘workflow
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/tongyi:0.1.36@73e3e28eca163b96da65ef9eab8633f9e7257213ff0d2f2bed93b28b552d2cda
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: trigger-schedule
+        targetType: code
+      id: 1778342229443-source-1778342635407-target
+      selected: false
+      source: '1778342229443'
+      sourceHandle: source
+      target: '1778342635407'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1778342635407-source-1778342684097-target
+      selected: false
+      source: '1778342635407'
+      sourceHandle: source
+      target: '1778342684097'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: template-transform
+      id: 1778342684097-source-1778342748338-target
+      selected: false
+      source: '1778342684097'
+      sourceHandle: source
+      target: '1778342748338'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: template-transform
+        targetType: llm
+      id: 1778342748338-source-1778342759223-target
+      selected: false
+      source: '1778342748338'
+      sourceHandle: source
+      target: '1778342759223'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1778342759223-source-1778342798878-target
+      selected: false
+      source: '1778342759223'
+      sourceHandle: source
+      target: '1778342798878'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1778342798878-source-1778342876872-target
+      selected: false
+      source: '1778342798878'
+      sourceHandle: source
+      target: '1778342876872'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1778342876872-source-1778342942918-target
+      selected: false
+      source: '1778342876872'
+      sourceHandle: source
+      target: '1778342942918'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        config:
+          frequency: daily
+          mode: visual
+          timezone: UTC
+          visual_config:
+            monthly_days:
+            - 1
+            on_minute: 0
+            time: 12:00 AM
+            weekdays:
+            - sun
+        frequency: daily
+        mode: visual
+        selected: false
+        timezone: America/New_York
+        title: Schedule Trigger
+        type: trigger-schedule
+        visual_config:
+          monthly_days:
+          - 1
+          on_minute: 0
+          time: 12:00 AM
+          weekdays:
+          - sun
+      height: 130
+      id: '1778342229443'
+      position:
+        x: 385.60426588459245
+        y: 127.55483337015215
+      positionAbsolute:
+        x: 385.60426588459245
+        y: 127.55483337015215
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import requests\nimport json\nfrom datetime import date, timedelta\n\
+          \ndef main(trade_date: str = \"\") -> dict:\n    \"\"\"\n    调用数据服务层4个API，获取全部数据并整合。\n\
+          \    如果未传入 trade_date，自动使用最近一个交易日（跳过周末）。\n    \"\"\"\n    # ---- 日期自动处理\
+          \ ----\n    if not trade_date:\n        today = date.today()\n        #\
+          \ 周六 -> 回退到周五\n        if today.weekday() == 5:\n            today = today\
+          \ - timedelta(days=1)\n        # 周日 -> 回退到周五\n        elif today.weekday()\
+          \ == 6:\n            today = today - timedelta(days=2)\n        trade_date\
+          \ = today.strftime(\"%Y%m%d\")\n    \n    # 配置\n    API_BASE = \"http://host.docker.internal:5100\"\
+          \n    HEADERS = {\"X-API-Token\": \"demo_token_2026\"}\n    \n    # 准备查询参数（所有\
+          \ API 统一带上日期）\n    params = {\"trade_date\": trade_date}\n    \n    # 1.\
+          \ 获取行业龙头\n    resp = requests.get(\n        f\"{API_BASE}/api/v1/leaders\"\
+          , \n        headers=HEADERS, \n        params=params, \n        timeout=30\n\
+          \    )\n    resp.raise_for_status()\n    leaders_data = resp.json()[\"data\"\
+          ]\n    \n    # 2. 获取PM持仓\n    resp = requests.get(\n        f\"{API_BASE}/api/v1/pm/positions\"\
+          , \n        headers=HEADERS, \n        params=params, \n        timeout=30\n\
+          \    )\n    resp.raise_for_status()\n    positions_data = resp.json()[\"\
+          data\"]\n    \n    # 3. 获取PM表现\n    resp = requests.get(\n        f\"{API_BASE}/api/v1/pm/performance\"\
+          , \n        headers=HEADERS, \n        params=params, \n        timeout=30\n\
+          \    )\n    resp.raise_for_status()\n    perf_data = resp.json()[\"data\"\
+          ]\n    \n    # 4. 获取市场指数\n    resp = requests.get(\n        f\"{API_BASE}/api/v1/market/index\"\
+          , \n        headers=HEADERS, \n        params=params, \n        timeout=30\n\
+          \    )\n    resp.raise_for_status()\n    index_data = resp.json()[\"data\"\
+          ]\n    \n    # 整合为一个字典\n    combined = {\n        \"leaders\": leaders_data,\n\
+          \        \"pm_positions\": positions_data,\n        \"pm_performance\":\
+          \ perf_data,\n        \"market_index\": index_data\n    }\n    \n    return\
+          \ {\n        \"combined_data\": combined\n    }"
+        code_language: python3
+        outputs:
+          combined_data:
+            children: null
+            type: object
+        selected: false
+        title: 数据获取
+        type: code
+        variables: []
+      height: 52
+      id: '1778342635407'
+      position:
+        x: 381
+        y: 312
+      positionAbsolute:
+        x: 381
+        y: 312
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(combined_data: dict) -> dict:\n    \"\"\"\n    基于整合数据计算 PM\
+          \ 表现指标，生成结构化分析表。\n    \"\"\"\n    # 1. 市场概况\n    index_data = combined_data.get(\"\
+          market_index\", [])\n    # 查找沪深300和中证500\n    hs300 = next((item for item\
+          \ in index_data if item[\"code\"] == \"000300\"), None)\n    zz500 = next((item\
+          \ for item in index_data if item[\"code\"] == \"000905\"), None)\n    \n\
+          \    market_summary = {\n        \"沪深300\": hs300,\n        \"中证500\": zz500\n\
+          \    }\n    # 简单判断市场方向\n    if hs300 and hs300.get(\"change_pct\", 0) >\
+          \ 0:\n        direction = \"上涨\"\n    elif hs300 and hs300.get(\"change_pct\"\
+          , 0) < 0:\n        direction = \"下跌\"\n    else:\n        direction = \"\
+          震荡\"\n    \n    # 2. PM 表现与持仓\n    pm_perf = combined_data.get(\"pm_performance\"\
+          , [])\n    pm_positions = combined_data.get(\"pm_positions\", [])\n    leaders\
+          \ = combined_data.get(\"leaders\", [])\n    \n    # 构建龙头代码集合（用于匹配）\n   \
+          \ leader_codes = set()\n    for ind in leaders:\n        for ld in ind.get(\"\
+          leaders\", []):\n            leader_codes.add(ld[\"code\"])\n    \n    #\
+          \ 按超额收益排名\n    sorted_pm = sorted(pm_perf, key=lambda x: x.get(\"excess_return\"\
+          , 0), reverse=True)\n    \n    pm_rankings = []\n    for rank, pm in enumerate(sorted_pm,\
+          \ start=1):\n        # 找到该 PM 的持仓\n        positions_data = next((p for\
+          \ p in pm_positions if p[\"pm_id\"] == pm[\"pm_id\"]), None)\n        positions\
+          \ = positions_data.get(\"positions\", []) if positions_data else []\n  \
+          \      \n        # 持有的龙头股名称\n        held_leader_names = [\n           \
+          \ pos[\"name\"] for pos in positions \n            if pos[\"code\"] in leader_codes\n\
+          \        ]\n        \n        pm_rankings.append({\n            \"rank\"\
+          : rank,\n            \"pm_id\": pm[\"pm_id\"],\n            \"daily_return\"\
+          : pm[\"daily_return\"],\n            \"benchmark_return\": pm[\"benchmark_return\"\
+          ],\n            \"excess_return\": pm[\"excess_return\"],\n            \"\
+          leader_match_ratio\": pm[\"leader_match_ratio\"],\n            \"held_leader_stocks\"\
+          : held_leader_names\n        })\n    \n    # 3. 龙头股整体表现（跨行业，按涨幅降序）\n   \
+          \ all_leaders = []\n    for ind in leaders:\n        for ld in ind.get(\"\
+          leaders\", []):\n            all_leaders.append({\n                \"industry\"\
+          : ind.get(\"industry\", \"\"),\n                \"name\": ld[\"name\"],\n\
+          \                \"change_pct\": ld[\"change_pct\"],\n                \"\
+          main_net_inflow\": ld.get(\"main_net_inflow\", 0)\n            })\n    leaders_performance\
+          \ = sorted(all_leaders, key=lambda x: x[\"change_pct\"], reverse=True)\n\
+          \    \n    # 4. 超额显著的前2与后2\n    if len(pm_rankings) >= 4:\n        top_2\
+          \ = pm_rankings[:2]\n        bottom_2 = pm_rankings[-2:]\n    else:\n  \
+          \      top_2 = pm_rankings\n        bottom_2 = []\n    \n    top_bottom\
+          \ = {\n        \"top\": top_2,\n        \"bottom\": bottom_2\n    }\n  \
+          \  \n    # 5. 简单趋势提示（Demo：超额>0且龙头匹配度>0.6）\n    alerts = []\n    for pm in\
+          \ pm_rankings:\n        if pm[\"excess_return\"] > 0 and pm[\"leader_match_ratio\"\
+          ] > 0.6:\n            alerts.append(f\"{pm['pm_id']} 可能持续受益于龙头行情\")\n  \
+          \  trend_msg = \"；\".join(alerts) if alerts else \"无连续显著趋势\"\n    \n   \
+          \ # 6. 组装输出\n    analysis_table = {\n        \"market_summary\": {\n   \
+          \         \"indices\": market_summary,\n            \"direction\": direction\n\
+          \        },\n        \"pm_rankings\": pm_rankings,\n        \"leaders_performance\"\
+          : leaders_performance,\n        \"top_bottom_pms\": top_bottom,\n      \
+          \  \"trend_alert\": trend_msg\n    }\n    \n    return {\n        \"analysis_table\"\
+          : analysis_table\n    }"
+        code_language: python3
+        outputs:
+          analysis_table:
+            children: null
+            type: object
+        selected: false
+        title: 指标计算
+        type: code
+        variables:
+        - value_selector:
+          - '1778342635407'
+          - combined_data
+          value_type: object
+          variable: combined_data
+      height: 52
+      id: '1778342684097'
+      position:
+        x: 381
+        y: 443.4426950041259
+      positionAbsolute:
+        x: 381
+        y: 443.4426950041259
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        selected: false
+        template: '{{ arg1 }}'
+        title: Template
+        type: template-transform
+        variables:
+        - value_selector:
+          - '1778342684097'
+          - analysis_table
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1778342748338'
+      position:
+        x: 718.8285426166451
+        y: 134.5523617444302
+      positionAbsolute:
+        x: 718.8285426166451
+        y: 134.5523617444302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: qwen3.6-plus
+          provider: langgenius/tongyi/tongyi
+        prompt_template:
+        - id: 9350468a-4ff3-4e72-837a-b289205e01f9
+          role: system
+          text: '你是一个严格基于数据的复盘助手。你必须**仅使用**下方提供的分析数据撰写点评，**绝对禁止**使用任何外部知识、行业常识或历史印象。
+
+
+            数据范围限制：
+
+            - 市场涨跌：只使用 market_summary.indices 中的具体涨跌幅
+
+            - 行业与龙头表现：只使用 leaders_performance 中列出的行业和个股
+
+            - PM收益与持仓龙头：只使用 pm_rankings 中的 excess_return、held_leader_stocks 等字段
+
+            - 趋势：只使用 trend_alert 中的内容
+
+
+            如果某类数据未提供或为空，直接说明“数据未覆盖”，不得自行推测。
+
+
+            写作要求：
+
+            1. 用 200-300 字概括今日市场，先讲指数方向。
+
+            2. 列出涨幅最大的前 2 个龙头股（必须从 leaders_performance 中选取），说明 PM 整体捕捉情况。
+
+            3. 选出超额最高和最低的 PM（必须从 pm_rankings 中选取），结合他们所持的龙头股（held_leader_stocks）解释可能原因，使用“可能”“推测”等措辞。
+
+            4. 引用 trend_alert 的内容作为趋势提示，若无则写“未发现明显趋势”。
+
+
+            输出格式：
+
+            - 每段开头注明对应数据来源标签，如 [市场概况]、[龙头表现]、[PM个案]、[趋势]
+
+            - 所有数%必须从数据中直接摘录，不得四舍五入或篡改
+
+            - 不得提及数据中未出现的股票或 PM
+
+
+            分析以下数据
+
+            {{{#1778342748338.output#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1778342759223'
+      position:
+        x: 718.8285426166451
+        y: 259.42292199834975
+      positionAbsolute:
+        x: 718.8285426166451
+        y: 259.42292199834975
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nfrom datetime import date\n\ndef main(analysis_table:\
+          \ dict, ai_commentary: str) -> dict:\n    # 获取当天真实日期（YYYYMMDD 格式）\n    real_today\
+          \ = date.today().strftime(\"%Y%m%d\")\n\n    # ---------- 1. 龙头 Top5 表格\
+          \ ----------\n    leaders_top5 = analysis_table[\"leaders_performance\"\
+          ][:5]\n    leaders_md = \"\\n\".join([\n        f\"| {i} | {ld['industry']}\
+          \ | {ld['name']} | {ld['change_pct']}% |\"\n        for i, ld in enumerate(leaders_top5,\
+          \ 1)\n    ])\n\n    # ---------- 2. PM 排名表格 ----------\n    pm_rows = \"\
+          \\n\".join([\n        f\"| {p['rank']} | {p['pm_id']} | {p['daily_return']}%\
+          \ | {p['excess_return']}% | {p['leader_match_ratio']} | {', '.join(p['held_leader_stocks'])\
+          \ or '无'} |\"\n        for p in analysis_table[\"pm_rankings\"]\n    ])\n\
+          \n    # ---------- 3. 拼装完整 Markdown ----------\n    full_report = f\"\"\"\
+          # 每日PM复盘报告\n\U0001F4C5 **交易日期**：{real_today}\n\n## \U0001F4CA 市场概况\n- 沪深300：{analysis_table['market_summary']['indices']['沪深300']['change_pct']}%\n\
+          - 中证500：{analysis_table['market_summary']['indices']['中证500']['change_pct']}%\n\
+          - 整体方向：{analysis_table['market_summary']['direction']}\n\n## \U0001F3C6\
+          \ 行业龙头表现 Top5\n| 排名 | 行业 | 龙头股 | 涨跌幅 |\n|------|------|--------|--------|\n\
+          {leaders_md}\n## \U0001F4C8 PM 收益排名\n| 排名 | PM | 日收益 | 超额收益 | 龙头匹配度 | 持有龙头\
+          \ |\n|------|-----|--------|----------|-----------|----------|\n{pm_rows}\n\
+          ## \U0001F9E0 AI复盘点评\n{ai_commentary}\n\n## ⚠️ 趋势提示\n{analysis_table['trend_alert']}\n\
+          \n---\n*报告由 AI Agent 自动生成*\"\"\"\n\n    return {\"full_report\": full_report}"
+        code_language: python3
+        outputs:
+          full_report:
+            children: null
+            type: string
+        selected: false
+        title: 组装报告
+        type: code
+        variables:
+        - value_selector:
+          - '1778342759223'
+          - text
+          value_type: string
+          variable: ai_commentary
+        - value_selector:
+          - '1778342684097'
+          - analysis_table
+          value_type: object
+          variable: analysis_table
+      height: 52
+      id: '1778342798878'
+      position:
+        x: 718.8285426166451
+        y: 436.8705602539195
+      positionAbsolute:
+        x: 718.8285426166451
+        y: 436.8705602539195
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import requests\nimport json\n\ndef main(full_report: str) -> dict:\n\
+          \    # 替换成你自己的真实 Webhook 地址\n    FEISHU_WEBHOOK = \"YOUR_FEISHU_WEBHOOK_URL\"\          \n\n    if not FEISHU_WEBHOOK or \"你的真实webhook\" in FEISHU_WEBHOOK:\n  \
+          \      return {\"push_result\": \"未推送（请先替换飞书 Webhook URL）\"}\n\n    payload\
+          \ = {\n        \"msg_type\": \"interactive\",\n        \"card\": {\n   \
+          \         \"header\": {\n                \"title\": {\"content\": \"每日PM复盘报告\"\
+          , \"tag\": \"plain_text\"},\n                \"template\": \"blue\"\n  \
+          \          },\n            \"elements\": [\n                {\n        \
+          \            \"tag\": \"markdown\",\n                    \"content\": full_report\n\
+          \                }\n            ]\n        }\n    }\n\n    try:\n      \
+          \  resp = requests.post(FEISHU_WEBHOOK, json=payload, timeout=15)\n    \
+          \    result = f\"推送成功，飞书返回状态码: {resp.status_code}\"\n    except Exception\
+          \ as e:\n        result = f\"推送失败: {str(e)}\"\n\n    return {\"push_result\"\
+          : result}"
+        code_language: python3
+        outputs:
+          push_result:
+            children: null
+            type: string
+        selected: false
+        title: 飞书推送
+        type: code
+        variables:
+        - value_selector:
+          - '1778342798878'
+          - full_report
+          value_type: string
+          variable: full_report
+      height: 52
+      id: '1778342876872'
+      position:
+        x: 1076.05529097442
+        y: 134.5523617444302
+      positionAbsolute:
+        x: 1076.05529097442
+        y: 134.5523617444302
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1778342876872'
+          - push_result
+          value_type: string
+          variable: result
+        selected: false
+        title: Output
+        type: end
+      height: 88
+      id: '1778342942918'
+      position:
+        x: 1076.05529097442
+        y: 252.85078724814338
+      positionAbsolute:
+        x: 1076.05529097442
+        y: 252.85078724814338
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -94.34429356016255
+      y: 118.11535830841132
+      zoom: 0.712033652833188
+  rag_pipeline_variables: []

@@ -1,0 +1,222 @@
+[
+  {
+    "pm_id": "PM_Alpha",
+    "positions": [
+      {
+        "code": "688235",
+        "name": "百济神州",
+        "weight": 0.0946
+      },
+      {
+        "code": "002001",
+        "name": "新和成",
+        "weight": 0.1717
+      },
+      {
+        "code": "002475",
+        "name": "立讯精密",
+        "weight": 0.1418
+      },
+      {
+        "code": "002415",
+        "name": "海康威视",
+        "weight": 0.2559
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.0791
+      },
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight": 0.2569
+      }
+    ],
+    "daily_return": -0.62,
+    "benchmark_return": 0.3,
+    "excess_return": -0.92,
+    "leader_match_ratio": 0.74
+  },
+  {
+    "pm_id": "PM_Beta",
+    "positions": [
+      {
+        "code": "300274",
+        "name": "阳光电源",
+        "weight": 0.0872
+      },
+      {
+        "code": "600036",
+        "name": "招商银行",
+        "weight": 0.1595
+      },
+      {
+        "code": "002173",
+        "name": "创新医疗",
+        "weight": 0.0924
+      },
+      {
+        "code": "600089",
+        "name": "特变电工",
+        "weight": 0.1444
+      },
+      {
+        "code": "688820",
+        "name": "盛合晶微",
+        "weight": 0.1868
+      },
+      {
+        "code": "600519",
+        "name": "贵州茅台",
+        "weight": 0.0319
+      },
+      {
+        "code": "601318",
+        "name": "中国平安",
+        "weight": 0.1356
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.1622
+      }
+    ],
+    "daily_return": 0.68,
+    "benchmark_return": 0.11,
+    "excess_return": 0.57,
+    "leader_match_ratio": 0.86
+  },
+  {
+    "pm_id": "PM_Gamma",
+    "positions": [
+      {
+        "code": "000568",
+        "name": "泸州老窖",
+        "weight": 0.2738
+      },
+      {
+        "code": "002384",
+        "name": "东山精密",
+        "weight": 0.0926
+      },
+      {
+        "code": "000002",
+        "name": "万科A",
+        "weight": 0.3142
+      },
+      {
+        "code": "600276",
+        "name": "恒瑞医药",
+        "weight": 0.2725
+      },
+      {
+        "code": "601398",
+        "name": "工商银行",
+        "weight": 0.0469
+      }
+    ],
+    "daily_return": -0.65,
+    "benchmark_return": 0.28,
+    "excess_return": -0.93,
+    "leader_match_ratio": 0.69
+  },
+  {
+    "pm_id": "PM_Delta",
+    "positions": [
+      {
+        "code": "600276",
+        "name": "恒瑞医药",
+        "weight": 0.1247
+      },
+      {
+        "code": "688256",
+        "name": "寒武纪",
+        "weight": 0.0432
+      },
+      {
+        "code": "300255",
+        "name": "常山药业",
+        "weight": 0.128
+      },
+      {
+        "code": "603986",
+        "name": "兆易创新",
+        "weight": 0.0637
+      },
+      {
+        "code": "300760",
+        "name": "迈瑞医疗",
+        "weight": 0.203
+      },
+      {
+        "code": "002432",
+        "name": "九安医疗",
+        "weight": 0.1166
+      },
+      {
+        "code": "601288",
+        "name": "农业银行",
+        "weight": 0.114
+      },
+      {
+        "code": "300204",
+        "name": "舒泰神",
+        "weight": 0.2069
+      }
+    ],
+    "daily_return": -1.47,
+    "benchmark_return": 0.91,
+    "excess_return": -2.38,
+    "leader_match_ratio": 1.0
+  },
+  {
+    "pm_id": "PM_Epsilon",
+    "positions": [
+      {
+        "code": "002001",
+        "name": "新和成",
+        "weight": 0.0919
+      },
+      {
+        "code": "300274",
+        "name": "阳光电源",
+        "weight": 0.143
+      },
+      {
+        "code": "601318",
+        "name": "中国平安",
+        "weight": 0.1936
+      },
+      {
+        "code": "002475",
+        "name": "立讯精密",
+        "weight": 0.2003
+      },
+      {
+        "code": "603986",
+        "name": "兆易创新",
+        "weight": 0.0456
+      },
+      {
+        "code": "300255",
+        "name": "常山药业",
+        "weight": 0.165
+      },
+      {
+        "code": "600186",
+        "name": "莲花控股",
+        "weight": 0.0612
+      },
+      {
+        "code": "300760",
+        "name": "迈瑞医疗",
+        "weight": 0.0994
+      }
+    ],
+    "daily_return": 0.77,
+    "benchmark_return": -0.08,
+    "excess_return": 0.85,
+    "leader_match_ratio": 0.81
+  }
+]
